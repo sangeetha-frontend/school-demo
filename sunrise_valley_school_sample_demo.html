@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunrise Valley School (Sample Demo) — Admissions Open</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET
+       Modern academic palette: Deep Navy + Warm Amber/Gold + Clean Slate
+       100% self-contained CSS so it runs smoothly with zero external dependencies.
+       ========================================================================= */
+    :root {
+      --navy-950: #071226;
+      --navy-900: #0d2244;
+      --navy-800: #163669;
+      --navy-700: #214b8e;
+      --amber-600: #b45309;
+      --amber-500: #d97706;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-tint: #f1f5f9;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-mid: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-text: #065f46;
+      --err-bg: #fff1f2;
+      --err-border: #fecdd3;
+      --err-text: #9f1239;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-sm: 0 2px 8px rgba(13, 34, 68, 0.06);
+      --shadow-md: 0 10px 25px -8px rgba(13, 34, 68, 0.11);
+      --shadow-lg: 0 20px 40px -14px rgba(13, 34, 68, 0.2);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .wrap {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* =========================================================================
+       2. DEMO NOTICE STRIP & TOP NAVIGATION BAR
+       ========================================================================= */
+    .demo-banner {
+      background-color: var(--navy-950);
+      color: #e2e8f0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    .demo-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: rgba(251, 191, 36, 0.16);
+      color: var(--amber-400);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+
+    .demo-caption {
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: var(--amber-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .brand-name {
+        font-size: 18px;
+      }
+    }
+
+    .admissions-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid #fcd34d;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-menu {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    @media (min-width: 880px) {
+      .nav-menu {
+        display: flex;
+      }
+    }
+
+    .nav-menu a:hover {
+      color: var(--navy-900);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-enquire {
+      background-color: var(--amber-500);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-enquire:hover {
+      background-color: var(--amber-600);
+    }
+
+    .btn-hero-main {
+      background-color: var(--amber-500);
+      color: #ffffff;
+      padding: 13px 22px;
+      font-size: 15px;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+    }
+
+    .btn-hero-main:hover {
+      background-color: var(--amber-600);
+    }
+
+    .btn-hero-ghost {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 13px 20px;
+      font-size: 15px;
+    }
+
+    .btn-hero-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-navy {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      padding: 12px 20px;
+      font-size: 14px;
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-800);
+    }
+
+    .mobile-nav-strip {
+      display: flex;
+      gap: 6px;
+      padding-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 880px) {
+      .mobile-nav-strip {
+        display: none;
+      }
+    }
+
+    .mobile-nav-strip a {
+      flex: 1;
+      text-align: center;
+      padding: 6px 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-tint);
+      color: var(--navy-900);
+    }
+
+    /* =========================================================================
+       3. HERO SECTION & SAMPLE HIGHLIGHTS
+       ========================================================================= */
+    .hero {
+      background:
+        radial-gradient(circle at 86% 20%, rgba(251, 191, 36, 0.17), transparent 44%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 56%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding-top: 40px;
+      padding-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-top: 56px;
+        padding-bottom: 64px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.9fr;
+        gap: 38px;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--amber-400);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--amber-400);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero h1 {
+        font-size: 45px;
+      }
+    }
+
+    .hero h1 span {
+      color: var(--amber-400);
+    }
+
+    .hero-subtext {
+      margin: 16px 0 24px;
+      font-size: 15px;
+      color: #dbe4f0;
+      max-width: 600px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-subtext {
+        font-size: 17px;
+      }
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-cta-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    /* Hero Sample Highlights Panel */
+    .hero-highlights-panel {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    @media (min-width: 640px) {
+      .hero-highlights-panel {
+        padding: 26px;
+      }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .panel-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-600);
+    }
+
+    .panel-title {
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .highlight-stack {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .highlight-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+    }
+
+    .highlight-badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .highlight-box span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-body);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       4. SECTION HEADERS, TABS & GRIDS
+       ========================================================================= */
+    .section {
+      padding-top: 52px;
+      padding-bottom: 52px;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: 66px;
+        padding-bottom: 66px;
+      }
+    }
+
+    .section-alt {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 820px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-title {
+      margin: 8px 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 32px;
+      }
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-body);
+      max-width: 620px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-mid);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy-900);
+      color: var(--navy-900);
+    }
+
+    .tab-btn.active {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(13, 34, 68, 0.22);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Topper Result Cards */
+    .topper-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .topper-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .level-chip {
+      padding: 4px 10px;
+      border-radius: 7px;
+      background-color: var(--bg-tint);
+      color: var(--navy-900);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .score-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .topper-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .topper-score {
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--amber-600);
+    }
+
+    .topper-summary {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-body);
+    }
+
+    .topper-meta {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       5. CAMPUS FACILITIES & ACADEMICS CARDS
+       ========================================================================= */
+    .sub-heading {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .mt-block {
+      margin-top: 38px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--navy-900);
+      color: var(--amber-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-body);
+    }
+
+    /* =========================================================================
+       6. PARENT TESTIMONIALS
+       ========================================================================= */
+    .quote-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-body);
+      font-style: italic;
+    }
+
+    .quote-author {
+      border-top: 1px solid var(--border-light);
+      padding-top: 12px;
+    }
+
+    .quote-author strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .quote-author span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       7. ADMISSION ENQUIRY FORM & LOCAL WHATSAPP PREVIEW
+       ========================================================================= */
+    .enquiry-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .enquiry-layout {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 36px;
+      }
+    }
+
+    .info-card {
+      margin-top: 18px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      font-size: 14px;
+    }
+
+    .info-line {
+      display: flex;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .info-line:last-child {
+      border-bottom: none;
+    }
+
+    .info-key {
+      min-width: 82px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .info-val {
+      color: var(--text-body);
+    }
+
+    .form-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .form-box {
+        padding: 30px;
+      }
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .field-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-grid-2 .field-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .req-star {
+      color: #e11d48;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-mid);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--amber-500);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .error-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .form-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    /* Local Sample WhatsApp Enquiry Preview Card (no external submission) */
+    .preview-card {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .preview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preview-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .preview-tag {
+      background-color: #ffffff;
+      border: 1px solid var(--ok-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .wa-bubble {
+      background-color: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-copy {
+      background-color: #047857;
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .btn-copy:hover {
+      background-color: #065f46;
+    }
+
+    .btn-clear {
+      background: none;
+      border: none;
+      color: var(--text-body);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .copy-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok-text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       8. FOOTER WITH GENERIC SAMPLE PLACEHOLDERS
+       ========================================================================= */
+    .footer {
+      background-color: var(--navy-950);
+      color: #cbd5e1;
+      padding-top: 32px;
+      padding-bottom: 32px;
+      border-top: 1px solid var(--navy-800);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .footer strong {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sample Demo Notice Strip -->
+  <div class="demo-banner" role="note" aria-label="Sample Demo Notice">
+    <div class="wrap demo-banner-inner">
+      <span class="demo-pill">Sample Demo Website — For Presentation Only</span>
+      <span class="demo-caption">Generic sample school placeholder content — ready to customize for client pitches.</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="wrap">
+      <div class="navbar-row">
+        <a href="#" class="brand-link">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-top">
+              <span class="brand-name">Sunrise Valley School (Sample Demo)</span>
+              <span class="admissions-badge">Admissions Open</span>
+            </div>
+            <div class="brand-sub">Primary &amp; High School • Sample Presentation Template</div>
+          </div>
+        </a>
+
+        <nav class="nav-menu" aria-label="Primary Navigation">
+          <a href="#toppers">Results</a>
+          <a href="#campus">Facilities &amp; Academics</a>
+          <a href="#testimonials">Parent Feedback</a>
+          <a href="#enquiry-section">Admission Enquiry</a>
+        </nav>
+
+        <a href="#enquiry-section" class="btn btn-enquire">
+          Enquire Now
+        </a>
+      </div>
+
+      <div class="mobile-nav-strip">
+        <a href="#toppers">Results</a>
+        <a href="#campus">Campus</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#enquiry-section">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Sample Highlights -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>Sample Demo Website — For Presentation Only</span>
+          </div>
+
+          <h1>
+            Inspiring Confident Learners From <span>Primary to High School</span>
+          </h1>
+
+          <p class="hero-subtext">
+            Sunrise Valley School combines clear concept teaching, practical laboratory learning, and a supportive campus routine so students grow academically and personally at every stage.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#enquiry-section" class="btn btn-hero-main">
+              <span>Start Sample Enquiry</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#toppers" class="btn btn-hero-ghost">
+              Explore Sample Results
+            </a>
+          </div>
+        </div>
+
+        <!-- Sample Highlights Card -->
+        <aside class="hero-highlights-panel" aria-label="Sample School Highlights">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Sample Highlights</div>
+              <h2 class="panel-title">Why Families Choose Us</h2>
+            </div>
+            <span class="demo-pill">Sample Data</span>
+          </div>
+
+          <ul class="highlight-stack">
+            <li class="highlight-box">
+              <div class="highlight-badge-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div>
+                <strong>100% Board Pass Rate</strong>
+                <span>Structured test practice, regular revision schedules, and teacher mentoring for board readiness.</span>
+              </div>
+            </li>
+
+            <li class="highlight-box">
+              <div class="highlight-badge-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3h6"></path>
+                  <path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3"></path>
+                </svg>
+              </div>
+              <div>
+                <strong>Smart Science &amp; Computer Labs</strong>
+                <span>Hands-on experiments, digital learning aids, and guided computer lab sessions for every batch.</span>
+              </div>
+            </li>
+
+            <li class="highlight-box">
+              <div class="highlight-badge-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <strong>Safe Campus &amp; Transport</strong>
+                <span>Monitored school premises, organized arrival and dismissal routines, and reliable route transport.</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Filterable Sample Student Toppers / Results Section -->
+    <section id="toppers" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Sample Results Showcase</span>
+            <h2 class="section-title">Sample Student Toppers &amp; Results</h2>
+            <p class="section-desc">
+              Switch between All, Primary, and High School below to preview how academic achievements and exam scores can be organized.
+            </p>
+          </div>
+
+          <div class="tabs-bar" role="tablist" aria-label="Filter Sample Results">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="tab-btn active">
+              All
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="primary" class="tab-btn">
+              Primary
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="high-school" class="tab-btn">
+              High School
+            </button>
+          </div>
+        </div>
+
+        <div id="results-grid" class="grid-3">
+          <!-- Populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus Facilities & Academics Cards -->
+    <section id="campus" class="section section-alt">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Academics &amp; Environment</span>
+            <h2 class="section-title">Campus Facilities &amp; Academics</h2>
+            <p class="section-desc">
+              Balanced academic stages paired with practical labs, reading &amp; sports spaces, and structured student care.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Academic Stages</h3>
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h4>Primary Wing (Grades 1 – 5)</h4>
+            <p>
+              Focus on reading fluency, foundational arithmetic, activity-based science, and joyful classroom habits with caring teachers.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </div>
+            <h4>Middle &amp; High School (Grades 6 – 10)</h4>
+            <p>
+              Deeper subject mastery in mathematics, sciences, languages, and social studies with regular assessments and doubt sessions.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <h4>Mentorship &amp; Exam Prep</h4>
+            <p>
+              Structured study plans, periodic progress reviews, and guided revision so students approach tests calmly and systematically.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading mt-block">Campus Facilities</h3>
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6"></path>
+                <path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3"></path>
+              </svg>
+            </div>
+            <h4>Smart Science &amp; Computer Labs</h4>
+            <p>
+              Practical science apparatus and dedicated computer systems with guided lab periods to turn theory into clear understanding.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              </svg>
+            </div>
+            <h4>Library &amp; Sports Court</h4>
+            <p>
+              Quiet reading library stocked for young readers alongside outdoor games and physical activities for healthy teamwork.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6v6"></path>
+                <path d="M16 6v6"></path>
+                <path d="M2 12h20"></path>
+                <path d="M7 18h.01"></path>
+                <path d="M17 18h.01"></path>
+                <rect x="4" y="3" width="16" height="17" rx="2"></rect>
+              </svg>
+            </div>
+            <h4>Safe Campus &amp; Transport</h4>
+            <p>
+              Secure campus entry, attentive staff supervision, and scheduled school bus transport across nearby localities.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parent Testimonials Section -->
+    <section id="testimonials" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Sample Parent Feedback</span>
+            <h2 class="section-title">What Parents Say</h2>
+            <p class="section-desc">
+              Sample parent testimonials illustrating how families value clear communication, teacher support, and safe routines.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="quote-card">
+            <p class="quote-text">
+              "The teachers explain topics patiently and keep us informed on test progress. Our child's confidence in math and science has grown noticeably."
+            </p>
+            <div class="quote-author">
+              <strong>Ramesh Rao</strong>
+              <span>Parent of Grade 9 Student (Sample Testimonial)</span>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <p class="quote-text">
+              "From morning drop-off to classroom activities, the school feels welcoming and well-organized. Our primary student looks forward to school every day."
+            </p>
+            <div class="quote-author">
+              <strong>Kavitha Nair</strong>
+              <span>Parent of Grade 3 Student (Sample Testimonial)</span>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <p class="quote-text">
+              "Regular revision tests and practical lab sessions made board exam preparation much less stressful for our family. Communication from the office is prompt."
+            </p>
+            <div class="quote-author">
+              <strong>Suresh Verma</strong>
+              <span>Parent of Grade 10 Student (Sample Testimonial)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admission Enquiry Form & Local WhatsApp Preview Section -->
+    <section id="enquiry-section" class="section section-alt">
+      <div class="wrap enquiry-layout">
+        <div>
+          <span class="eyebrow">Admissions Desk • Sample</span>
+          <h2 class="section-title">Admission Enquiry Form</h2>
+          <p class="section-desc">
+            Fill out the sample form to validate inputs and generate a local WhatsApp enquiry message preview right on screen—nothing is sent externally automatically.
+          </p>
+
+          <div class="info-card">
+            <div class="info-line">
+              <span class="info-key">School:</span>
+              <span class="info-val">Sunrise Valley School (Sample Demo)</span>
+            </div>
+            <div class="info-line">
+              <span class="info-key">Address:</span>
+              <span class="info-val">100 Sample Campus Road, Greenwood Layout</span>
+            </div>
+            <div class="info-line">
+              <span class="info-key">Phone:</span>
+              <span class="info-val">+91 90000 12345 (Sample Placeholder)</span>
+            </div>
+            <div class="info-line">
+              <span class="info-key">Email:</span>
+              <span class="info-val">admissions@sunrisevalleyschool.example</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <form id="sample-enquiry-form" novalidate>
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label for="parent-name-input">
+                  Parent Name <span class="req-star">*</span>
+                </label>
+                <input
+                  id="parent-name-input"
+                  name="parentName"
+                  type="text"
+                  placeholder="e.g., Ramesh Rao"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="phone-input">
+                  Phone Number <span class="req-star">*</span>
+                </label>
+                <input
+                  id="phone-input"
+                  name="phone"
+                  type="tel"
+                  placeholder="e.g., 90000 12345"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="grade-select">
+                Grade / Class Applying For <span class="req-star">*</span>
+              </label>
+              <select id="grade-select" name="grade" required>
+                <option value="">Select Grade / Class</option>
+                <option value="Grade 1 (Primary)">Grade 1 (Primary)</option>
+                <option value="Grade 2 (Primary)">Grade 2 (Primary)</option>
+                <option value="Grade 3 (Primary)">Grade 3 (Primary)</option>
+                <option value="Grade 4 (Primary)">Grade 4 (Primary)</option>
+                <option value="Grade 5 (Primary)">Grade 5 (Primary)</option>
+                <option value="Grade 6 (High School Wing)">Grade 6 (High School Wing)</option>
+                <option value="Grade 7 (High School Wing)">Grade 7 (High School Wing)</option>
+                <option value="Grade 8 (High School Wing)">Grade 8 (High School Wing)</option>
+                <option value="Grade 9 (High School)">Grade 9 (High School)</option>
+                <option value="Grade 10 (High School Board)">Grade 10 (High School Board)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="notes-textarea">Message / Questions</label>
+              <textarea
+                id="notes-textarea"
+                name="notes"
+                rows="3"
+                placeholder="Optional: ask about campus visit hours, labs, or transport routes"
+              ></textarea>
+            </div>
+
+            <div id="validation-error" class="error-banner hidden" role="alert"></div>
+
+            <div class="form-btn-row">
+              <button type="submit" class="btn btn-navy">
+                Preview WhatsApp Enquiry
+              </button>
+              <span class="demo-caption" style="color: var(--text-muted);">
+                Local preview only — no external data sent automatically.
+              </span>
+            </div>
+          </form>
+
+          <!-- Local Sample WhatsApp Enquiry Preview Box -->
+          <div id="whatsapp-preview-box" class="preview-card hidden" aria-live="polite">
+            <div class="preview-top">
+              <span class="preview-label">Sample WhatsApp Enquiry Preview</span>
+              <span class="preview-tag">Local Preview Only</span>
+            </div>
+            <div id="whatsapp-message-preview" class="wa-bubble"></div>
+            <div class="preview-actions">
+              <button type="button" id="copy-preview-btn" class="btn btn-copy">
+                Copy Sample Message
+              </button>
+              <button type="button" id="reset-form-btn" class="btn-clear">
+                Reset Form
+              </button>
+              <span id="copy-feedback" class="copy-status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Generic Sample Address and Contact Placeholders -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Sunrise Valley School (Sample Demo)</strong>
+          <p style="margin: 6px 0 0; color: #cbd5e1;">
+            Sample Demo Website — For Presentation Only. Built with generic sample school details so you can easily adapt layout, labels, and contact info for any school prospect.
+          </p>
+        </div>
+        <div>
+          <strong>Sample Contact Placeholders</strong>
+          <p style="margin: 6px 0 0; color: #cbd5e1;">
+            Address: 100 Sample Campus Road, Greenwood Layout<br />
+            Phone: +91 90000 12345 • Email: admissions@sunrisevalleyschool.example
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sunrise Valley School (Sample Demo)</span>
+        <span>Sample Demo Website — For Presentation Only</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       SAMPLE DATA & CLIENT-SIDE INTERACTIVITY
+       All data below is generic sample placeholder content for presentations.
+       ========================================================================= */
+    const SAMPLE_STUDENT_RESULTS = [
+      {
+        name: "Aarav Sharma",
+        category: "high-school",
+        levelLabel: "High School • Grade 10",
+        score: "98.2% Aggregate",
+        badge: "Sample Board Merit",
+        summary: "Strong scores across Mathematics, Science, and English supported by structured mock tests."
+      },
+      {
+        name: "Meera Krishnan",
+        category: "high-school",
+        levelLabel: "High School • Grade 9",
+        score: "96.8% Aggregate",
+        badge: "Sample Distinction",
+        summary: "Consistent performance in science lab practicals and analytical problem-solving."
+      },
+      {
+        name: "Siddharth Kulkarni",
+        category: "high-school",
+        levelLabel: "High School • Grade 10",
+        score: "95.6% Aggregate",
+        badge: "Sample Honour Roll",
+        summary: "Steady improvement across term exams with active participation in faculty doubt sessions."
+      },
+      {
+        name: "Ananya Deshmukh",
+        category: "primary",
+        levelLabel: "Primary • Grade 5",
+        score: "97.4% Overall",
+        badge: "Sample Primary Star",
+        summary: "Excels in reading comprehension, mental math, and classroom science activities."
+      },
+      {
+        name: "Vivaan Chatterjee",
+        category: "primary",
+        levelLabel: "Primary • Grade 4",
+        score: "96.1% Overall",
+        badge: "Sample Merit",
+        summary: "Enthusiastic learner with neat workbooks, clear expression, and computer lab curiosity."
+      },
+      {
+        name: "Nandini Joshi",
+        category: "primary",
+        levelLabel: "Primary • Grade 3",
+        score: "95.5% Overall",
+        badge: "Sample Scholar",
+        summary: "Demonstrates strong foundational numeracy, storytelling skills, and helpful teamwork."
+      }
+    ];
+
+    /**
+     * Escapes text safely before rendering into HTML strings.
+     */
+    function escapeHtmlText(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Renders sample student toppers/results filtered by "all", "primary", or "high-school".
+     */
+    function renderSampleResults(filterCategory) {
+      const grid = document.getElementById("results-grid");
+      if (!grid) return;
+
+      const list = filterCategory === "all"
+        ? SAMPLE_STUDENT_RESULTS
+        : SAMPLE_STUDENT_RESULTS.filter((item) => item.category === filterCategory);
+
+      grid.innerHTML = list.map((student) => `
+        <article class="topper-card">
+          <div>
+            <div class="card-top-row">
+              <span class="level-chip">${escapeHtmlText(student.levelLabel)}</span>
+              <span class="score-chip">${escapeHtmlText(student.badge)}</span>
+            </div>
+            <h3 class="topper-name">${escapeHtmlText(student.name)}</h3>
+            <div class="topper-score">${escapeHtmlText(student.score)}</div>
+            <p class="topper-summary">${escapeHtmlText(student.summary)}</p>
+          </div>
+          <div class="topper-meta">
+            <span>Sunrise Valley School</span>
+            <span>Sample Record</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /**
+     * Sets up filter tabs for the sample student toppers/results section.
+     */
+    function initResultsFilterTabs() {
+      const tabs = document.querySelectorAll(".tab-btn");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const selected = tab.getAttribute("data-filter") || "all";
+
+          tabs.forEach((btn) => {
+            const isCurrent = btn === tab;
+            btn.classList.toggle("active", isCurrent);
+            btn.setAttribute("aria-selected", String(isCurrent));
+          });
+
+          renderSampleResults(selected);
+        });
+      });
+    }
+
+    /**
+     * Validates form inputs and returns structured result.
+     */
+    function validateFormInputs() {
+      const parentName = (document.getElementById("parent-name-input")?.value || "").trim();
+      const phone = (document.getElementById("phone-input")?.value || "").trim();
+      const grade = (document.getElementById("grade-select")?.value || "").trim();
+      const notes = (document.getElementById("notes-textarea")?.value || "").trim();
+      const digitsOnly = phone.replace(/\D/g, "");
+
+      if (parentName.length < 2) {
+        return { valid: false, message: "Please enter a valid parent name (at least 2 characters)." };
+      }
+      if (digitsOnly.length < 10) {
+        return { valid: false, message: "Please enter a valid phone number with at least 10 digits." };
+      }
+      if (!grade) {
+        return { valid: false, message: "Please select the grade or class applying for." };
+      }
+
+      return {
+        valid: true,
+        data: { parentName, phone, grade, notes }
+      };
+    }
+
+    /**
+     * Formats a local sample WhatsApp enquiry preview text without sending external data.
+     */
+    function buildSampleWhatsAppPreview({ parentName, phone, grade, notes }) {
+      const lines = [
+        "[SAMPLE DEMO PREVIEW — NOT SENT EXTERNALLY]",
+        "Hello Sunrise Valley School (Sample Demo),",
+        "I would like admission details for:",
+        "• Parent Name: " + parentName,
+        "• Phone Number: " + phone,
+        "• Grade Applying For: " + grade
+      ];
+      if (notes) {
+        lines.push("• Message: " + notes);
+      }
+      return lines.join("\n");
+    }
+
+    /**
+     * Initializes enquiry form validation, local WhatsApp preview generation, and copy helper.
+     */
+    function initEnquiryPreviewForm() {
+      const form = document.getElementById("sample-enquiry-form");
+      const errorBox = document.getElementById("validation-error");
+      const previewBox = document.getElementById("whatsapp-preview-box");
+      const previewTextEl = document.getElementById("whatsapp-message-preview");
+      const copyBtn = document.getElementById("copy-preview-btn");
+      const resetBtn = document.getElementById("reset-form-btn");
+      const copyStatus = document.getElementById("copy-feedback");
+
+      if (!form) return;
+
+      const showError = (msg) => {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.classList.remove("hidden");
+      };
+
+      const clearError = () => {
+        if (!errorBox) return;
+        errorBox.textContent = "";
+        errorBox.classList.add("hidden");
+      };
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        clearError();
+        if (copyStatus) copyStatus.textContent = "";
+
+        const check = validateFormInputs();
+        if (!check.valid) {
+          showError(check.message);
+          return;
+        }
+
+        const formattedPreview = buildSampleWhatsAppPreview(check.data);
+        if (previewTextEl) previewTextEl.textContent = formattedPreview;
+        if (previewBox) {
+          previewBox.classList.remove("hidden");
+          previewBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const textToCopy = previewTextEl?.textContent || "";
+          if (!textToCopy) return;
+
+          try {
+            const tempArea = document.createElement("textarea");
+            tempArea.value = textToCopy;
+            tempArea.setAttribute("readonly", "");
+            tempArea.style.position = "absolute";
+            tempArea.style.left = "-9999px";
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempArea);
+            if (copyStatus) copyStatus.textContent = "Copied sample preview.";
+          } catch (err) {
+            if (copyStatus) copyStatus.textContent = "Select text above to copy.";
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          form.reset();
+          clearError();
+          if (copyStatus) copyStatus.textContent = "";
+          previewBox?.classList.add("hidden");
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        renderSampleResults("all");
+        initResultsFilterTabs();
+        initEnquiryPreviewForm();
+      } catch (err) {
+        console.error("Error initializing Sunrise Valley School sample demo:", err);
+      }
+    });
+  </script>
+</body>
+</html>
